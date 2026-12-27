@@ -3,11 +3,12 @@
 declare(strict_types=1);
 
 use Slim\App;
+use App\Controller\HomeController;
+use App\Controller\BattleController;
 
 return function (App $app) {
-    // 初期に書いてあるルーティング
-    $app->get('/hello/{name}', \App\Controller\HelloController::class . ':index');
-
-    // 追加のルーティング
-    $app->get('/', \App\Controller\HomeController::class);
+    // index
+    $app->get('/', HomeController::class . ':index')->setName('index');
+    // 戦闘処理
+    $app->get('/battle', BattleController::class . ':index')->setName('battle');
 };

@@ -9,10 +9,12 @@ use Psr\Http\Message\ResponseInterface as Response;
 
 class HomeController extends BaseController
 {
-    // XXX 1クラスに「1つしかメソッドを書くつもりがない」場合、こういった書き方もできる
-    public function __invoke(Request $request, Response $response, mixed $args): Response
+    public function index(Request $request, Response $response, mixed $args): Response
     {
+        // いったんデータはなし
+        $context = [
+        ];
         // 出力
-        return $this->write($response, 'index.twig');
+        return $this->write($response, 'index.twig', $context);
     }
 }
