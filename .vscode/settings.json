@@ -1,0 +1,20 @@
+{
+    "files.associations": {
+        "*.php": "php",
+        "*.twig": "twig"
+    },
+    "intelephense.environment.phpVersion": "8.5.0",
+    "intelephense.environment.includePaths": [
+        "${workspaceFolder}/src/vendor"
+    ],
+    "intelephense.completion.insertUseDeclaration": true,
+    "intelephense.completion.fullyQualifyGlobalConstantsAndFunctions": false,
+    "intelephense.completion.triggerParameterHints": true,
+    "[php]": {
+        "editor.tabSize": 4,
+        "editor.insertSpaces": true,
+        "editor.formatOnSave": false,
+        "editor.defaultFormatter": "bmewburn.vscode-intelephense-client"
+    },
+    "php.suggest.basic": false
+}
