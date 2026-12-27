@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<h1>戦闘ログ</h1>
+
+{{ pcName }}({{ pcMaxHp }}) 対 {{ enemyName }}({{ enemyMaxHp }})の戦闘!!<br>
+<br>
+{% for l in logs %}
+    {{ l }}<br>
+{% endfor %}
+<br>
+{% if isPcDead %}
+    {{ pcName }}は死亡した... <br>
+{% endif %}
+{% if isEnemyDead %}
+    {{ enemyName }}は死亡した... <br>
+{% endif %}
+<br>
+<a href="/battle">もう一度戦う</a><br>
+<a href="/">トップに戻る</a><br>
