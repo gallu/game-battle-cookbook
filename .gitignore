@@ -41,7 +41,9 @@ Thumbs.db
 # 5) エディタ関連
 #    → あなたの作業環境で不要なものは適宜ここに追加
 # ============================================
-.vscode/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
 .idea/
 *.swp
 *.swo
