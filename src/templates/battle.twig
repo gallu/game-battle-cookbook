@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <h1>戦闘ログ</h1>
 
-{{ pcName }}({{ pcMaxHp }}) 対 {{ enemyName }}({{ enemyMaxHp }})の戦闘!!<br>
+{{ pcName }}({{ pcHp }}/{{ pcMaxHp }}) 対 {{ enemyName }}({{ enemyHp }}/{{ enemyMaxHp }})の戦闘!!<br>
 <br>
 {% for l in logs %}
     {{ l }}<br>
@@ -14,5 +14,20 @@
     {{ enemyName }}は死亡した... <br>
 {% endif %}
 <br>
-<a href="/battle">もう一度戦う</a><br>
-<a href="/">トップに戻る</a><br>
+{% if isPcDead or isEnemyDead %}
+    <form action="/battle/start" method="post">
+        <button>戦闘</button>
+    </form>
+    <a href="/">トップに戻る</a><br>
+{% else %}
+    コマンド<br>
+    <form action="/battle/command" method="post">
+        <button>攻撃</button>
+    </form>
+{% endif %}
+<br>
+<br>
+デバッグ用コマンド<br>
+<form action="/debug/battle/reset" method="post">
+    <button>戦闘リセット</button>
+</form>

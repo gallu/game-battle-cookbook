@@ -1,9 +1,7 @@
 # phpstan.neon
 parameters:
-  level: 5
+  level: 6
   paths:
     - app
     - config
     - public/index.php
-  ignoreErrors:
-    - '#Call to an undefined method#'
