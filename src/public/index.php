@@ -27,9 +27,19 @@ $app = AppFactory::create();
 $dependencies = require(BASEPATH . '/config/dependencies.php');
 $dependencies($container, $app);
 
+// routerインスタンスの把握
+$container->set('router', $app->getRouteCollector());
+
 // ルーティングの読み込み
 $routes = require __DIR__ . '/../config/routes.php';
 $routes($app);
+
+// セッション用Middleware
+// [memo]いったん雑にセッション開始。増えたら専用のMiddleware処理のファイルを作る
+$app->add(function ($request, $handler) {
+    session_start();
+    return $handler->handle($request);
+});
 
 // XXX いったん雑に例外を把握
 try {
